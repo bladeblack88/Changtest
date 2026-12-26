@@ -3,88 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#10131b">
-  <meta name="description" content="UnisGPT — загрузка приложения и обновлений для Changan UNI-S.">
+  <meta name="theme-color" content="#081c25">
   <title>UnisGPT — обновления</title>
   <style>
-    :root{color-scheme:dark;--bg:#0d1017;--panel:#151a25;--muted:#9ba6b8;--line:#293142;--accent:#b9f36b;--text:#f4f7fb}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#293c38 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-    a{color:inherit}.wrap{width:min(1060px,calc(100% - 36px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:26px 0}.brand{display:flex;gap:12px;align-items:center;font-weight:750;letter-spacing:-.03em}.logo{width:38px;height:38px;border-radius:12px;background:var(--accent);color:#15200d;display:grid;place-items:center;font-weight:900}.top a{color:var(--muted);text-decoration:none;font-size:14px}
-    .hero{padding:68px 0 46px;max-width:760px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(42px,8vw,76px);line-height:.98;letter-spacing:-.065em;margin:18px 0}.hero p{color:var(--muted);font-size:18px;max-width:590px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:12px;text-decoration:none;font-weight:750;border:1px solid var(--line);transition:.2s}.btn.primary{background:var(--accent);color:#17210f;border-color:var(--accent)}.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
-    .meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:22px}.dot{width:7px;height:7px;background:var(--accent);border-radius:50%;display:inline-block;margin-right:7px}
-    .section{padding:30px 0 70px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}.section h2{font-size:26px;letter-spacing:-.04em;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:14px}.latest,.release{background:linear-gradient(145deg,#1a2130,#131823);border:1px solid var(--line);border-radius:18px;padding:24px}.latest{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.version{font-size:28px;font-weight:800;letter-spacing:-.04em}.date{color:var(--muted);font-size:13px}.notes{color:#c3ccda;margin:13px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.status{display:inline-flex;align-items:center;border:1px solid #536a3e;color:var(--accent);padding:5px 9px;border-radius:99px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
-    .toolbar{display:flex;gap:10px;margin:26px 0 14px}.toolbar input{width:100%;background:#121722;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:12px 14px;font:inherit;outline:none}.toolbar input:focus{border-color:var(--accent)}.list{display:grid;gap:10px}.release{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}.release .version{font-size:18px}.release .date{margin-top:4px}.small{padding:9px 13px;font-size:13px;white-space:nowrap}.empty,.loading{color:var(--muted);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:14px}.foot{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot a{color:var(--muted)}
-    @media(max-width:620px){.hero{padding:46px 0 34px}.latest{grid-template-columns:1fr}.latest .btn{width:100%}.release{align-items:flex-start}.release .btn{padding:8px 10px}.section-head{align-items:flex-start;flex-direction:column}}
+    :root{color-scheme:dark;--bg:#061820;--card:#0d2731;--line:#28505e;--text:#f5fbfd;--muted:#9db5bd;--accent:#39d6c2}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px;background:radial-gradient(circle at 20% 20%,#173d49,transparent 38%),var(--bg);font-family:system-ui,-apple-system,sans-serif;color:var(--text)}
+    main{width:min(820px,100%);padding:44px;border:1px solid var(--line);border-radius:34px;background:rgba(13,39,49,.92);box-shadow:0 28px 80px #0008}
+    .badge{display:inline-block;padding:7px 12px;border-radius:999px;background:#163f49;color:var(--accent);font-weight:700}h1{font-size:clamp(42px,8vw,76px);margin:18px 0 8px;letter-spacing:-.05em}p{font-size:19px;line-height:1.55;color:var(--muted)}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0}a.button{padding:16px 24px;border-radius:18px;background:var(--accent);color:#03201d;text-decoration:none;font-size:18px;font-weight:800}a.secondary{background:#173943;color:var(--text);border:1px solid var(--line)}
+    .status{padding:20px;border-radius:20px;background:#071b23;border:1px solid #1d414e}.status strong{color:var(--accent)}code{word-break:break-all;color:#cceae7}small{color:#78949e}
   </style>
 </head>
 <body>
-  <header class="wrap top">
-    <div class="brand"><div class="logo">U</div><span>UnisGPT</span></div>
-    <a href="https://github.com/almaziphone/unisgpt-download/releases" target="_blank" rel="noopener">Архив релизов ↗</a>
-  </header>
-  <main class="wrap">
-    <section class="hero">
-      <div class="eyebrow">Для Changan UNI-S</div>
-      <h1>Обновления<br>UnisGPT.</h1>
-      <p>Здесь собраны актуальная версия приложения и история выпусков. Скачивайте установочный файл и следите за обновлениями в одном месте.</p>
-      <div class="actions">
-        <a class="btn primary" id="heroDownload" href="https://github.com/almaziphone/unisgpt-download/releases/latest" target="_blank" rel="noopener">↓ Скачать последнюю версию</a>
-        <a class="btn" href="#releases">Все версии ↓</a>
-      </div>
-      <div class="meta"><span><i class="dot"></i><span id="connection">Проверяем обновления…</span></span><span>Android APK</span><span>Источник релизов: GitHub</span></div>
-    </section>
-    <section class="section">
-      <div class="section-head"><div><h2>Последняя версия</h2><p>Самый свежий опубликованный выпуск</p></div></div>
-      <div id="latest" class="loading">Загружаем информацию о релизе…</div>
-    </section>
-    <section class="section" id="releases">
-      <div class="section-head"><div><h2>История обновлений</h2><p>Предыдущие версии и их описания</p></div></div>
-      <div class="toolbar"><input id="filter" type="search" placeholder="Найти версию…" aria-label="Найти версию"></div>
-      <div id="releaseList" class="list"><div class="loading">Получаем список релизов…</div></div>
-    </section>
-  </main>
-  <footer class="wrap foot"><span>UnisGPT · Неофициальная страница загрузки</span><a href="https://github.com/almaziphone/unisgpt-download" target="_blank" rel="noopener">GitHub проекта ↗</a></footer>
-  <script>
-    const API = 'https://api.github.com/repos/almaziphone/unisgpt-download/releases';
-    const RELEASES = 'https://github.com/almaziphone/unisgpt-download/releases';
-    const latestBox = document.querySelector('#latest');
-    const listBox = document.querySelector('#releaseList');
-    const connection = document.querySelector('#connection');
-    const filter = document.querySelector('#filter');
-    let releases = [];
-    const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const date = value => value ? new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'long',year:'numeric'}).format(new Date(value)) : 'Дата не указана';
-    const apk = release => release.assets?.find(asset => asset.name.toLowerCase().endsWith('.apk'));
-    const downloadLink = release => apk(release)?.browser_download_url || release.html_url || RELEASES;
-    function renderLatest(release) {
-      if (!release) { latestBox.className='empty'; latestBox.textContent='Пока нет опубликованных релизов.'; return; }
-      const asset=apk(release);
-      latestBox.className='latest';
-      latestBox.innerHTML='<div><div class="status">Актуальный релиз</div><div class="version">'+esc(release.tag_name || release.name || 'Без названия')+'</div><div class="date">'+esc(date(release.published_at))+(asset ? ' · '+(asset.size/1024/1024).toFixed(1)+' МБ' : '')+'</div><div class="notes">'+esc(release.body || 'Описание для этой версии пока не добавлено.')+'</div></div><a class="btn primary" href="'+esc(downloadLink(release))+'" target="_blank" rel="noopener">↓ '+(asset?'Скачать APK':'Открыть релиз')+'</a>';
-      document.querySelector('#heroDownload').href=downloadLink(release);
-      document.querySelector('#heroDownload').textContent=asset?'↓ Скачать '+(release.tag_name || 'APK'):'Открыть последний релиз ↗';
-    }
-    function renderList() {
-      const q=filter.value.trim().toLowerCase();
-      const items=releases.filter(r=>(r.tag_name+' '+(r.name||'')).toLowerCase().includes(q));
-      if(!items.length){listBox.innerHTML='<div class="empty">Ничего не найдено.</div>';return;}
-      listBox.innerHTML=items.map((r,i)=>'<article class="release"><div><div class="version">'+esc(r.tag_name || r.name || 'Без названия')+'</div><div class="date">'+esc(date(r.published_at))+(r.prerelease?' · Предварительная версия':'')+'</div></div><a class="btn small" href="'+esc(downloadLink(r))+'" target="_blank" rel="noopener">'+(apk(r)?'Скачать APK':'Подробнее ↗')+'</a></article>').join('');
-    }
-    async function init(){
-      try{
-        const response=await fetch(API,{headers:{Accept:'application/vnd.github+json'}});
-        if(!response.ok) throw new Error(response.status===403?'GitHub временно ограничил запросы.':'Не удалось получить релизы.');
-        releases=await response.json();
-        if(!Array.isArray(releases)) throw new Error('Некорректный ответ GitHub.');
-        renderLatest(releases[0]);renderList();connection.textContent='Данные обновлены';
-      }catch(error){
-        latestBox.className='empty';latestBox.textContent=error.message+' Откройте архив релизов на GitHub.';
-        listBox.innerHTML='<div class="empty">Список версий временно недоступен. <a href="'+RELEASES+'">Посмотреть релизы на GitHub ↗</a></div>';
-        connection.textContent='Нет соединения с GitHub';
-      }
-    }
-    filter.addEventListener('input',renderList);
-    init();
-  </script>
+<main>
+  <span class="badge">Changan · Android 9+</span>
+  <h1>UnisGPT</h1>
+  <p>Публичная страница загрузки обновлений автомобильного голосового помощника и музыкального плеера.</p>
+  <div class="actions">
+    <a class="button" id="download" href="https://github.com/almaziphone/unisgpt-download/releases/latest">Скачать последнюю версию</a>
+    <a class="button secondary" href="https://github.com/almaziphone/unisgpt-download/releases">Все версии</a>
+  </div>
+  <div class="status" id="status">Проверяю последний выпуск…</div>
+  <p><small>APK публикуется без встроенных API-ключей. Перед установкой UnisGPT проверяет SHA‑256. Android также проверяет подпись обновления.</small></p>
+</main>
+<script>
+fetch('https://api.github.com/repos/almaziphone/unisgpt-download/releases/latest').then(r=>r.json()).then(r=>{
+  const apk=(r.assets||[]).find(a=>/\.apk$/i.test(a.name));
+  document.getElementById('status').innerHTML='<strong>'+r.tag_name+'</strong><br>'+((r.body||'Последняя стабильная сборка.').replace(/</g,'&lt;'));
+  if(apk) document.getElementById('download').href=apk.browser_download_url;
+}).catch(()=>document.getElementById('status').textContent='Откройте список версий для загрузки APK.');
+</script>
 </body>
 </html>
