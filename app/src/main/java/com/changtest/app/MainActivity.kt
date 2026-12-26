@@ -1,9 +1,7 @@
 package com.changtest.app
 
-import android.graphics.Typeface
 import android.os.Bundle
 import android.view.Gravity
-import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -11,96 +9,81 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
 class MainActivity : AppCompatActivity() {
-    private lateinit var page: LinearLayout
-    private lateinit var title: TextView
-    private lateinit var description: TextView
-
-    private data class Section(
-        val name: String,
-        val summary: String,
-        val status: String
-    )
+    private data class Section(val title: String, val description: String)
 
     private val sections = listOf(
-        Section("Главная", "Changtest — отдельный помощник для Changan UNI-S. Здесь будет сводка состояния и быстрый доступ к разделам.", "Макет"),
-        Section("Голосовой помощник", "План: кнопка записи, распознавание речи, обработка локальных команд и озвучивание ответов. Микрофон пока не используется.", "Не подключено"),
-        Section("Топливо", "План: журнал заправок, литры, цена за литр, пробег, история и расчёт среднего расхода. Пока только экран-заготовка.", "Не подключено"),
-        Section("Климат", "План: отображение параметров климата и пользовательские сценарии. Команды автомобилю не отправляются.", "Не подключено"),
-        Section("Автомобиль", "План: безопасное чтение доступных данных автомобиля и диагностика после изучения протокола и разрешений.", "Не подключено"),
-        Section("Погода", "План: отдельный экран прогноза погоды. Источник данных и разрешение геолокации будут добавлены отдельно.", "Не подключено"),
-        Section("Настройки", "Здесь появятся настройки приложения, разрешения, журнал событий и информация о версии.", "Макет")
+        Section("ТВ", "Раздел телеканалов. Источники и список каналов будут добавлены отдельно."),
+        Section("Радио", "Интернет-радиостанции и избранные станции."),
+        Section("Музыка", "Музыкальный контент и подборки."),
+        Section("Видео", "Видеоконтент и подборки для просмотра."),
+        Section("Избранное", "Сохранённые каналы, станции и материалы."),
+        Section("История", "Недавно открытый контент."),
+        Section("Настройки", "Настройки контента и приложения.")
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        showSection(sections.first())
+        showHome()
+    }
+
+    private fun showHome() {
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(24, 28, 24, 24)
+        }
+        root.addView(TextView(this).apply {
+            text = "CHANGTEST"
+            textSize = 13f
+            letterSpacing = 0.18f
+        })
+        root.addView(TextView(this).apply {
+            text = "Контент для поездок"
+            textSize = 27f
+            setPadding(0, 20, 0, 8)
+        })
+        root.addView(TextView(this).apply {
+            text = "ТВ, радио, музыка и видео — без голосового помощника и без подключения MAX."
+            textSize = 15f
+            setPadding(0, 0, 0, 22)
+        })
+        sections.forEach { section ->
+            root.addView(Button(this).apply {
+                text = section.title
+                isAllCaps = false
+                gravity = Gravity.START or Gravity.CENTER_VERTICAL
+                setOnClickListener { showSection(section) }
+            }, LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ))
+        }
+        root.addView(TextView(this).apply {
+            text = "Пока это каркас интерфейса. Сами каналы и потоки подключим после выбора источников."
+            textSize = 12f
+            setPadding(0, 22, 0, 8)
+        })
+        setContentView(ScrollView(this).apply { addView(root) })
     }
 
     private fun showSection(section: Section) {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(24, 24, 24, 24)
+            setPadding(24, 28, 24, 24)
         }
-
-        val brand = TextView(this).apply {
-            text = "CHANGTEST"
-            textSize = 13f
-            letterSpacing = 0.18f
-            setTypeface(typeface, Typeface.BOLD)
-        }
-        root.addView(brand)
-
-        title = TextView(this).apply {
-            text = section.name
-            textSize = 28f
-            setTypeface(typeface, Typeface.BOLD)
-            setPadding(0, 20, 0, 8)
-        }
-        root.addView(title)
-
-        val status = TextView(this).apply {
-            text = section.status
-            textSize = 12f
-            setPadding(0, 0, 0, 18)
-        }
-        root.addView(status)
-
-        description = TextView(this).apply {
-            text = section.summary
+        root.addView(Button(this).apply {
+            text = "← Назад"
+            isAllCaps = false
+            setOnClickListener { showHome() }
+        })
+        root.addView(TextView(this).apply {
+            text = section.title
+            textSize = 27f
+            setPadding(0, 24, 0, 12)
+        })
+        root.addView(TextView(this).apply {
+            text = section.description
             textSize = 16f
-            setPadding(0, 0, 0, 24)
-        }
-        root.addView(description)
-
-        val navTitle = TextView(this).apply {
-            text = "РАЗДЕЛЫ"
-            textSize = 12f
-            setTypeface(typeface, Typeface.BOLD)
-            setPadding(0, 8, 0, 8)
-        }
-        root.addView(navTitle)
-
-        sections.forEach { item ->
-            val button = Button(this).apply {
-                text = item.name
-                isAllCaps = false
-                gravity = Gravity.START or Gravity.CENTER_VERTICAL
-                setOnClickListener { showSection(item) }
-            }
-            root.addView(button, LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            ))
-        }
-
-        val note = TextView(this).apply {
-            text = "Тестовая основа Changtest · функции автомобиля отключены"
-            textSize = 12f
-            setPadding(0, 24, 0, 8)
-        }
-        root.addView(note)
-
-        val scroll = ScrollView(this).apply { addView(root) }
-        setContentView(scroll)
+        })
+        setContentView(ScrollView(this).apply { addView(root) })
     }
 }
