@@ -85,3 +85,25 @@ Manifest хранится в Android binary XML. Полный список ра�
 Создаём чистый Android-проект с собственным package ID `com.changtest.app`. Функции реализуем отдельными модулями и включаем постепенно. Пока нет подтверждённого протокола и тестов, приложение не отправляет команды автомобилю.
 
 Исходные файлы APK не копируются в рабочую сборку автоматически. Перед переносом кода, моделей, текстов и графики необходимо соблюдать выданное разрешение и все сторонние лицензии из `assets/licenses/`.
+
+
+## Индекс DEX
+
+Дополнительно разобран заголовок `classes.dex` и таблицы идентификаторов:
+
+- 4,797 определений классов во всём DEX (включая библиотеки).
+- 31,428 идентификаторов методов.
+- 45,305 строковых идентификаторов.
+- 396 классов в пространстве имён приложения `ru.ugrapark.alicegpt`.
+
+По именам классов видны отдельные подсистемы (это индекс символов, не восстановленные исходники):
+
+- Голос: `VoiceAssistantEngine`, `VoiceInteractionController`, `VoiceTalkButton`, `ZipformerSpeechRecognizer`, `LocalSpeech`, `LocalIntentModel`, `LocalIntentRouter`.
+- Топливо: `FuelDetector`, `FuelJournalStore`, `FuelMileage`, `FuelInputParser`, `FuelJournalPanel`.
+- Климат и прогрев: `ClimateCommandCheck`, `ClimateEventStore`, `ClimateSnapshot`, `WinterModeController`, `EngineWarmUp`, `ManualClimate`, `ManualHeating`.
+- Автомобиль и диагностика: `CarControlBridge`, `CarCommandGuard`, `CarService`, `VehicleDiagnosticsActivity`, `VehicleSensorDataSource`, `DashboardCanReader`, `EngineCan`.
+- Погода и местоположение: `WeatherPanel`, `WeatherWidget`, `WeatherGps`, `DailyWeatherClient`, `DeviceLocationProvider`.
+- Медиа: `YandexMusicClient`, `YandexMusicController`, `RadioController`, `PodcastController`, `IptvController`.
+- Системные функции: `SteeringButtonService`, `KeepAliveService`, `AppUpdateManager`, `ActivationController`.
+
+DEX содержит также многочисленные классы AndroidX, Kotlin, Yandex MapKit, sherpa-onnx и других библиотек. По одному имени класса нельзя делать вывод о точной логике или безопасности реализации.
