@@ -107,3 +107,43 @@ Manifest хранится в Android binary XML. Полный список ра�
 - Системные функции: `SteeringButtonService`, `KeepAliveService`, `AppUpdateManager`, `ActivationController`.
 
 DEX содержит также многочисленные классы AndroidX, Kotlin, Yandex MapKit, sherpa-onnx и других библиотек. По одному имени класса нельзя делать вывод о точной логике или безопасности реализации.
+
+
+## Повторная проверка переданного ZIP
+
+Дата проверки: 27 декабря 2026 г. Файл `йййй.zip`.
+
+- ZIP успешно открыт; 633 записи, включая каталоги.
+- В архиве присутствуют `classes.dex` (6,073,624 байта), `resources.arsc` (598,328 байт), `AndroidManifest.xml` (20,388 байт), 562 файла в `res/` и 56 файлов в `assets/`.
+- Это более компактная выборка ресурсов APK; каталогов `lib/` в переданном ZIP нет.
+- Таблица строк DEX прочитана напрямую. Это позволяет подтвердить названия классов и строковые константы, но не заменяет декомпиляцию методов и восстановление исходного кода.
+
+### Подтверждённая структура медиамодулей
+
+В DEX найдены следующие классы приложения:
+
+- ТВ: `MainActivityTvKt`, `IptvController`, `IptvPlaylistClient`, `TvCatalogueFilterKt`, `TvFilter`, `TvGroup`, `TvStreamCache`, `TvPlayerViewController`.
+- Радио: `MainActivityRadioKt`, `MainActivityRadioUiKt`, `RadioController`, `RadioRecordClient`, `RadioStationLookup`, `RadioLiveSource`, `RadioHlsMetadata`.
+- Подкасты: `MainActivityPodcastKt`, `PodcastController`, `PodcastCatalog`, `PodcastFeedClient`, `PodcastFeedParser`, `PodcastStore`, `PodcastSubscription`, `PodcastProgress`, `PodcastEpisode`.
+- Музыка: `MainActivityYandexMusicKt`, `MainActivityMusicBrowseKt`, `MainActivityMusicCollectionKt`, `MainActivityMusicAccountKt`, `YandexMusicClient`, `YandexMusicController`, `MusicCollectionCatalog`, `MusicStationQueue`, `MusicPlaybackRestorer`.
+- Общие медиакомпоненты: `MainActivityMediaPlaybackKt`, `MainActivityMediaRuntimeKt`, `MediaPlaybackController`, `MediaPlaybackCoordinator`, `MediaRecoveryController`, `MediaStreamController`.
+
+Также обнаружены отдельные классы настроек, кэша, восстановления воспроизведения и состояния музыки. Это подтверждает, что оригинальные медиаразделы существенно сложнее четырёх заглушек текущего Changtest.
+
+### Найденные сетевые маркеры
+
+В строках DEX найдены:
+- путь `/rotor/stations/dashboard` и заголовки `Yandex-Music-API`, `X-Yandex-Music-Client` — признаки интеграции с Яндекс Музыкой;
+- `Radio Record HTTP` и сообщения об ответе Radio Record;
+- поля `feedUrl`, `episodes`, `stationId`, `streamUrl`, `fallbackStreamUrl`, `tvCache`, `radioStations`;
+- действия `OPEN_TV`, `OPEN_RADIO`, `OPEN_PODCAST`, `OPEN_MUSIC`, `PLAY_PODCAST`, `PLAY_RADIO`.
+
+Найденный путь API не следует считать полным адресом сервера или готовым публичным API. Полные адреса, параметры запросов, авторизация и форматы каталогов ещё требуют привязки к конкретным классам и проверке.
+
+### Что исключается из Changtest
+
+В ZIP присутствуют локальные модели намерений и sherpa ONNX для голосовой подсистемы, а также ресурсы погоды и справочные HTML по климату/топливу/Wi-Fi. Они не нужны для согласованной версии Changtest и не включаются в медиапроект.
+
+### Следующий этап
+
+Приоритет дальнейшего анализа: восстановить структуру экранов `MainActivityTvKt`, `MainActivityRadioKt`, `MainActivityPodcastKt`, `MainActivityYandexMusicKt`, затем связать контроллеры и сетевые клиенты с реальными источниками данных. Точный UI и сетевые контракты пока не считаются восстановленными.
