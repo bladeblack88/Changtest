@@ -9,27 +9,27 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import java.util.concurrent.Executors
 
 class MainActivity : AppCompatActivity() {
-    private data class Tab(val title: String, val subtitle: String)
-
-    // Media areas confirmed by the original APK's class/resource inventory.
-    private val tabs = listOf(
-        Tab("ТВ", "Интернет-телевидение"),
-        Tab("Радио", "Интернет-радиостанции"),
-        Tab("Подкасты", "Подкасты"),
-        Tab("Музыка", "Музыкальный сервис")
-    )
+    private val worker = Executors.newSingleThreadExecutor()
+    private val tabs = listOf("ТВ", "Радио", "Подкасты", "Музыка")
+    private var currentTab = "ТВ"
+    private var loading = false
+    private var catalog: List<MediaEntry> = emptyList()
+    private var status = "Загружаем интернет-каталог…"
+    private lateinit var content: LinearLayout
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        showCatalog(tabs.first())
+        showScreen()
+        loadCatalog()
     }
 
-    private fun showCatalog(tab: Tab) {
+    private fun showScreen() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(22, 24, 22, 20)
+            setPadding(18, 18, 18, 16)
         }
         root.addView(TextView(this).apply {
             text = "CHANGTEST"
@@ -38,53 +38,119 @@ class MainActivity : AppCompatActivity() {
             setTypeface(typeface, Typeface.BOLD)
         })
         root.addView(TextView(this).apply {
-            text = tab.title
+            text = currentTab
             textSize = 28f
             setTypeface(typeface, Typeface.BOLD)
-            setPadding(0, 20, 0, 2)
+            setPadding(0, 14, 0, 10)
         })
-        root.addView(TextView(this).apply {
-            text = tab.subtitle
-            textSize = 14f
-            setPadding(0, 0, 0, 18)
-        })
-
         val nav = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
         }
-        tabs.forEach { item ->
+        tabs.forEach { tab ->
             nav.addView(Button(this).apply {
-                text = item.title
+                text = tab
                 isAllCaps = false
-                textSize = 11f
-                setOnClickListener { showCatalog(item) }
+                textSize = 10f
+                setOnClickListener {
+                    currentTab = tab
+                    catalog = emptyList()
+                    status = "Загружаем каталог…"
+                    showScreen()
+                    loadCatalog()
+                }
             }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         }
         root.addView(nav)
-
-        root.addView(TextView(this).apply {
-            text = "Интернет-каталог"
-            textSize = 18f
-            setTypeface(typeface, Typeface.BOLD)
-            setPadding(0, 26, 0, 8)
+        val actions = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        actions.addView(Button(this).apply {
+            text = "Обновить"
+            isAllCaps = false
+            setOnClickListener { loadCatalog() }
         })
-        root.addView(TextView(this).apply {
-            text = "Раздел подготовлен. Для загрузки списка и воспроизведения нужно восстановить оригинальный сетевой каталог и API из APK. Случайные плейлисты и выдуманные адреса потоков не подставляем."
-            textSize = 14f
-            setPadding(0, 0, 0, 18)
-        })
-        root.addView(Button(this).apply {
+        actions.addView(Button(this).apply {
             text = "Настройки"
             isAllCaps = false
             setOnClickListener { showSettings() }
         })
-        root.addView(TextView(this).apply {
-            text = "Changtest · интернет-контент · без MAX"
-            textSize = 12f
-            setPadding(0, 24, 0, 0)
-        })
+        root.addView(actions)
+        content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, 8, 0, 0)
+        }
+        root.addView(content)
         setContentView(ScrollView(this).apply { addView(root) })
+        renderCatalog()
+    }
+
+    private fun loadCatalog() {
+        if (loading) return
+        if (currentTab == "Музыка") {
+            catalog = emptyList()
+            status = "В оригинале используется OAuth Яндекса. Авторизация и каталог Яндекс Музыки ещё восстанавливаются; без входа приватная библиотека недоступна."
+            renderCatalog()
+            return
+        }
+        loading = true
+        status = "Загружаем интернет-каталог…"
+        renderCatalog()
+        val tab = currentTab
+        worker.execute {
+            val result = runCatching { MediaCatalogRepository.load(tab) }
+            runOnUiThread {
+                loading = false
+                if (currentTab == tab) {
+                    catalog = result.getOrDefault(emptyList())
+                    status = when {
+                        result.isFailure -> "Не удалось загрузить каталог: ${result.exceptionOrNull()?.message ?: "ошибка сети"}"
+                        catalog.isEmpty() -> "Источник ответил, но подходящие записи не найдены."
+                        else -> "Найдено: ${catalog.size}"
+                    }
+                    renderCatalog()
+                }
+            }
+        }
+    }
+
+    private fun renderCatalog() {
+        if (!::content.isInitialized) return
+        content.removeAllViews()
+        content.addView(TextView(this).apply {
+            text = status
+            textSize = 13f
+            setPadding(0, 8, 0, 12)
+        })
+        if (currentTab == "Музыка") return
+        catalog.forEach { entry ->
+            val card = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(12, 10, 12, 10)
+                setBackgroundColor(0xFFF1F1F1.toInt())
+            }
+            card.addView(TextView(this).apply {
+                text = entry.title
+                textSize = 16f
+                setTypeface(typeface, Typeface.BOLD)
+            })
+            if (entry.subtitle.isNotBlank()) {
+                card.addView(TextView(this).apply {
+                    text = entry.subtitle
+                    textSize = 12f
+                    maxLines = 2
+                })
+            }
+            card.addView(Button(this).apply {
+                text = if (currentTab == "Подкасты") "Слушать выпуск" else "Воспроизвести"
+                isAllCaps = false
+                setOnClickListener {
+                    val url = entry.streamUrl ?: return@setOnClickListener
+                    startActivity(Intent(this@MainActivity, StreamPlayerActivity::class.java)
+                        .putExtra(StreamPlayerActivity.EXTRA_STREAM_URL, url))
+                }
+            })
+            content.addView(card)
+            content.addView(TextView(this).apply { text = " " })
+        }
     }
 
     private fun showSettings() {
@@ -95,7 +161,7 @@ class MainActivity : AppCompatActivity() {
         root.addView(Button(this).apply {
             text = "← Назад"
             isAllCaps = false
-            setOnClickListener { showCatalog(tabs.first()) }
+            setOnClickListener { showScreen() }
         })
         root.addView(TextView(this).apply {
             text = "Настройки"
@@ -104,9 +170,14 @@ class MainActivity : AppCompatActivity() {
             setPadding(0, 20, 0, 14)
         })
         root.addView(TextView(this).apply {
-            text = "Параметры оригинального приложения ещё восстанавливаются по APK. Здесь не добавлены вымышленные переключатели. MAX, микрофон и автомобильные функции отключены."
+            text = "Changtest использует интернет-каталоги ТВ, радио и подкастов. Потоки воспроизводятся встроенным плеером. Голосовые функции, микрофон, автомобильные модули и MAX не подключены. Настройки оригинального интерфейса ещё восстанавливаются."
             textSize = 14f
         })
         setContentView(ScrollView(this).apply { addView(root) })
+    }
+
+    override fun onDestroy() {
+        worker.shutdownNow()
+        super.onDestroy()
     }
 }
