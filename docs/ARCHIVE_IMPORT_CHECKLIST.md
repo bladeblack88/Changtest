@@ -37,9 +37,11 @@ This is historical session information, not verification of the currently attach
 8. Keep excluded voice-assistant, vehicle-control, CAN, climate, fuel and MAX integration components out of the Changtest app build.
 9. Record the import commit SHA and verification results here.
 
-## Build status observed during this inspection
+## Build status
 
-The latest visible GitHub Actions run (`Android debug build`, run #15) failed during **Set up Android SDK**. The SDK package installation and Gradle build steps were skipped. Therefore this run did not produce or verify a debug APK. Fix the CI setup failure and rerun the workflow after the source import.
+GitHub Actions run #52158217998 completed successfully on 2026-12-27 for commit `49403170ac122e16c5e43c2864cafd3850b62f0c`. All steps passed, including **Build debug APK** and **Upload debug APK**. The uploaded artifact is `Changtest-debug` (artifact ID `17995012529`, 6,293,362 bytes; SHA-256 `aa2e08b19e83d6395f186fd2c8952e4efedbe265d8fb515d71fd31cf3e232acd`). This build predates the subsequent addition of `StreamPlayerActivity.kt`; a fresh build is required to verify that addition.
+
+Workflow: https://github.com/bladeblack88/Changtest/actions/runs/52158217998
 
 ## Current status
 
@@ -48,8 +50,9 @@ The latest visible GitHub Actions run (`Android debug build`, run #15) failed du
 - [ ] Full manifest generated
 - [ ] License and attribution files reviewed
 - [ ] Allowed source assets imported
+- [x] Android CI build passed (before StreamPlayerActivity addition)
+- [x] Debug APK artifact uploaded by GitHub Actions
+- [ ] StreamPlayerActivity addition verified by a fresh CI build
 - [ ] Repository tree and hashes verified
-- [ ] Android CI build passed
-- [ ] Debug APK artifact downloaded and checked
 
 Do not mark any item complete without a successful, observable result.
