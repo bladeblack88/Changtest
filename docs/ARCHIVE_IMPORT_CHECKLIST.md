@@ -41,7 +41,13 @@ This is historical session information, not verification of the currently attach
 
 GitHub Actions run #52158217998 completed successfully on 2026-12-27 for commit `49403170ac122e16c5e43c2864cafd3850b62f0c`. All steps passed, including **Build debug APK** and **Upload debug APK**. The uploaded artifact is `Changtest-debug` (artifact ID `17995012529`, 6,293,362 bytes; SHA-256 `aa2e08b19e83d6395f186fd2c8952e4efedbe265d8fb515d71fd31cf3e232acd`). This build predates the subsequent addition of `StreamPlayerActivity.kt`; a fresh build is required to verify that addition.
 
-Workflow: https://github.com/bladeblack88/Changtest/actions/runs/52158217998
+Latest workflow: https://github.com/bladeblack88/Changtest/actions/runs/52159249653
+
+Latest release: https://github.com/bladeblack88/Changtest/releases/tag/latest
+
+Direct APK: https://github.com/bladeblack88/Changtest/releases/download/latest/app-debug.apk
+
+Earlier baseline workflow: https://github.com/bladeblack88/Changtest/actions/runs/52158217998
 
 ## Current status
 
@@ -50,9 +56,10 @@ Workflow: https://github.com/bladeblack88/Changtest/actions/runs/52158217998
 - [ ] Full manifest generated
 - [ ] License and attribution files reviewed
 - [ ] Allowed source assets imported
-- [x] Android CI build passed (before StreamPlayerActivity addition)
-- [x] Debug APK artifact uploaded by GitHub Actions
-- [ ] StreamPlayerActivity addition verified by a fresh CI build
+- [x] Android CI build passed after StreamPlayerActivity addition (run `52159249653`, commit `ba92b4ef0a1f8817425816b371f17a10dbff2be9`)
+- [x] Debug APK artifact uploaded by GitHub Actions (artifact ID `17995748050`, 6,295,627 bytes)
+- [x] Latest debug APK published as GitHub Release asset: https://github.com/bladeblack88/Changtest/releases/download/latest/app-debug.apk
+- [ ] StreamPlayerActivity connected to a real media catalog and tested with verified stream URLs
 - [ ] Repository tree and hashes verified
 
 Do not mark any item complete without a successful, observable result.
